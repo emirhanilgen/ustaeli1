@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ustaeli - Profesyonel Tesisat ve Tamir Hizmetleri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+        .header-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        .header-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        }
+        .nav-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .card-shadow { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+        }
+        .section-padding { padding: 40px 0; }
+        @media (min-width: 768px) {
+            .section-padding { padding: 60px 0; }
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white nav-shadow fixed w-full top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">🔧</span>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-800">Ustaeli</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#request" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Talep Oluştur</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">İletişim</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Request Form Section -->
+    <section id="request" class="pt-20 pb-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Hizmet Talebi</h2>
+                <p class="text-base text-gray-600 px-4">
+                    Formu doldurun, size hemen dönüş yapalım
+                </p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto bg-white rounded-xl card-shadow p-6">
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl">📝</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800">Talep Formu</h3>
+                </div>
+
+            <form id="serviceForm" class="space-y-6">
+                <!-- İletişim Bilgileri -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="text-base font-semibold text-gray-800 mb-4 flex items-center">
+                        <span class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-2">
+                            <span class="text-blue-600 text-xs">👤</span>
+                        </span>
+                        İletişim Bilgileri
+                    </h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ad Soyad *</label>
+                            <input type="text" id="fullName" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-base">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Telefon *</label>
+                            <input type="tel" id="phone" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-base">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Adres *</label>
+                            <textarea id="address" required rows="2"
+                                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-base"
+                                      placeholder="Hizmet alacağınız tam adres"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hizmet Detayları -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="text-base font-semibold text-gray-800 mb-4 flex items-center">
+                        <span class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-2">
+                            <span class="text-green-600 text-xs">🛠️</span>
+                        </span>
+                        Hizmet Detayları
+                    </h4>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hizmet Türü *</label>
+                            <select id="serviceType" required 
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-base">
+                                <option value="">Hizmet türünü seçin</option>
+                                <option value="tesisat">🚰 Tesisat</option>
+                                <option value="elektrik">⚡ Elektrik</option>
+                                <option value="boyaci">🎨 Boyacı</option>
+                                <option value="marangoz">🪚 Marangoz</option>
+                                <option value="cam">🪟 Cam & Ayna</option>
+                                <option value="klima">❄️ Klima Servisi</option>
+                                <option value="beyaz-esya">🔧 Beyaz Eşya</option>
+                                <option value="diger">🛠️ Diğer</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Aciliyet Durumu *</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                    <input type="radio" name="urgency" value="normal" required class="mr-3 text-blue-600">
+                                    <div class="flex-1">
+                                        <div class="font-medium text-gray-800 text-sm">Normal (1-3 gün)</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                    <input type="radio" name="urgency" value="urgent" required class="mr-3 text-orange-600">
+                                    <div class="flex-1">
+                                        <div class="font-medium text-gray-800 text-sm">Acil (Aynı gün)</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                    <input type="radio" name="urgency" value="emergency" required class="mr-3 text-red-600">
+                                    <div class="flex-1">
+                                        <div class="font-medium text-gray-800 text-sm">Acil Durum (Hemen)</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Date/Time Selection -->
+                        <div id="dateTimeSelection" class="hidden space-y-4">
+                            <div id="dateSelection" class="hidden">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Tercih Edilen Tarih *</label>
+                                <input type="date" id="preferredDate" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-base">
+                            </div>
+                            <div id="timeSelection" class="hidden">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Gelinmesini İstediğiniz Saat *</label>
+                                <select id="preferredTime" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-base">
+                                    <option value="">Saat seçin</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Problem Açıklaması *</label>
+                            <textarea id="description" required rows="3"
+                                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-base"
+                                      placeholder="Problemi kısaca açıklayın..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Submit Button -->
+                <button type="submit" 
+                        class="w-full btn-primary text-white font-semibold py-3 px-6 rounded-lg text-base shadow-lg">
+                    📧 Hizmet Talebimi Gönder
+                </button>
+            </form>
+        </div>
+        </div>
+    </section>
+
+    <!-- Success Message (Hidden by default) -->
+    <div id="successMessage" class="hidden section-padding bg-green-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl card-shadow p-8 border-l-4 border-green-500">
+                <div class="flex items-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mr-6">
+                        <span class="text-3xl">✅</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-800 mb-2">Talebiniz Başarıyla Alındı!</h3>
+                        <p class="text-green-700 text-lg">Email programınız açıldı. Gönder butonuna tıklayarak talebinizi iletin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-8 bg-blue-600">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-6">
+                <h2 class="text-xl md:text-2xl font-bold text-white mb-2">İletişim</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center border border-white/20">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span class="text-xl">📞</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white mb-1">Telefon</h3>
+                    <p class="text-blue-100 text-sm">0850 XXX XX XX</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center border border-white/20">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span class="text-xl">📧</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white mb-1">Email</h3>
+                    <p class="text-blue-100 text-xs">emirhanilgenresmi@gmail.com</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center border border-white/20">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span class="text-xl">⏰</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white mb-1">Çalışma</h3>
+                    <p class="text-blue-100 text-sm">7/24 Hizmet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-3">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white text-lg font-bold">🔧</span>
+                    </div>
+                    <span class="text-xl font-bold">Ustaeli</span>
+                </div>
+                <p class="text-gray-400 text-sm mb-3 px-4">
+                    Profesyonel tesisat ve tamir hizmetleri
+                </p>
+                <div class="border-t border-gray-700 pt-3">
+                    <p class="text-gray-500 text-xs">© 2024 Ustaeli</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Navigation functionality
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            // Mobile menu functionality can be added here
+            alert('Mobil menü özelliği yakında eklenecek!');
+        });
+
+        // Set minimum date to today
+        document.getElementById('preferredDate').min = new Date().toISOString().split('T')[0];
+
+        // Form submission handler with mailto
+        document.getElementById('serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                serviceType: document.getElementById('serviceType').value,
+                urgency: document.querySelector('input[name="urgency"]:checked').value,
+                description: document.getElementById('description').value,
+                preferredDate: document.getElementById('preferredDate').value || 'Belirtilmedi',
+                preferredTime: document.getElementById('preferredTime').value || 'Belirtilmedi',
+                timestamp: new Date().toLocaleString('tr-TR')
+            };
+
+            // Get service type text
+            const serviceTypeText = document.getElementById('serviceType').selectedOptions[0].text;
+            
+            // Get urgency text
+            const urgencyText = document.querySelector('input[name="urgency"]:checked').parentElement.querySelector('div').textContent;
+
+            // Create email content
+            const subject = `Ustaeli Hizmet Talebi - ${formData.fullName}`;
+            const body = `
+USTAELI HİZMET TALEBİ
+========================
+
+MÜŞTERİ BİLGİLERİ:
+• Ad Soyad: ${formData.fullName}
+• Telefon: ${formData.phone}
+• Adres: ${formData.address}
+
+HİZMET DETAYLARI:
+• Hizmet Türü: ${serviceTypeText}
+• Aciliyet: ${urgencyText}
+• Problem Açıklaması: ${formData.description}
+
+ZAMAN TERCİHİ:
+• Tarih: ${formData.preferredDate}
+• Saat: ${formData.preferredTime}
+
+Talep Tarihi: ${formData.timestamp}
+
+------------------------
+Bu talep Ustaeli web sitesi üzerinden gönderilmiştir.
+            `.trim();
+
+            // Create mailto link
+            const mailtoLink = `mailto:emirhanilgenresmi@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            document.querySelector('#request').style.display = 'none';
+            document.getElementById('successMessage').classList.remove('hidden');
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Add visual feedback for urgency selection and show/hide date/time fields
+        document.querySelectorAll('input[name="urgency"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove previous selections
+                document.querySelectorAll('input[name="urgency"]').forEach(r => {
+                    const label = r.closest('label');
+                    label.classList.remove('border-blue-500', 'bg-blue-50', 'border-orange-500', 'bg-orange-50', 'border-red-500', 'bg-red-50');
+                });
+                
+                // Add selection styling
+                const label = this.closest('label');
+                const dateTimeSelection = document.getElementById('dateTimeSelection');
+                const dateSelection = document.getElementById('dateSelection');
+                const timeSelection = document.getElementById('timeSelection');
+                const preferredTime = document.getElementById('preferredTime');
+                
+                if (this.value === 'normal') {
+                    label.classList.add('border-blue-500', 'bg-blue-50');
+                    // Show both date and time selection for normal
+                    dateTimeSelection.classList.remove('hidden');
+                    dateSelection.classList.remove('hidden');
+                    timeSelection.classList.remove('hidden');
+                    preferredTime.required = true;
+                } else if (this.value === 'urgent') {
+                    label.classList.add('border-orange-500', 'bg-orange-50');
+                    // Show only time selection for urgent (same day)
+                    dateTimeSelection.classList.remove('hidden');
+                    dateSelection.classList.add('hidden');
+                    timeSelection.classList.remove('hidden');
+                    preferredTime.required = true;
+                    // Clear date field since it's not needed
+                    document.getElementById('preferredDate').value = '';
+                } else if (this.value === 'emergency') {
+                    label.classList.add('border-red-500', 'bg-red-50');
+                    // Show only time selection for emergency
+                    dateTimeSelection.classList.remove('hidden');
+                    dateSelection.classList.add('hidden');
+                    timeSelection.classList.remove('hidden');
+                    preferredTime.required = true;
+                    // Clear date field since it's not needed
+                    document.getElementById('preferredDate').value = '';
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-white/95', 'backdrop-blur-sm');
+            } else {
+                nav.classList.remove('bg-white/95', 'backdrop-blur-sm');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9796b0b4749428da',t:'MTc1NjkxNzY0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
